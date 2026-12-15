@@ -303,10 +303,21 @@ jobs:
                       long un0 = System.currentTimeMillis();
                       if (un0 - lastRun < 300) return;
                       lastRun = un0;
-                      AccessibilityNodeInfo ur = getRootInActiveWindow();
-                      if (ur == null) return;
                       List<String[]> un = new ArrayList<>();
-                      collect(ur, un, 0);
+                      List<AccessibilityWindowInfo> uws = getWindows();
+                      if (uws != null) {
+                          for (AccessibilityWindowInfo w : uws) {
+                              AccessibilityNodeInfo wr = w.getRoot();
+                              if (wr != null && String.valueOf(wr.getPackageName()).contains("ubercab")) {
+                                  collect(wr, un, 0);
+                              }
+                          }
+                      }
+                      if (un.isEmpty()) {
+                          AccessibilityNodeInfo ur = getRootInActiveWindow();
+                          if (ur == null) return;
+                          collect(ur, un, 0);
+                      }
                       // Uber has no view ids on the offer card, so read it by text pattern
                       // and pass it to the same handle() that Bolt uses.
                       List<String[]> fake = new ArrayList<>();
