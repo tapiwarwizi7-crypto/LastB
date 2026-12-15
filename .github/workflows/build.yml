@@ -199,9 +199,9 @@ jobs:
 
               // ---- SHORT TRIP RULE (total km = pickup + trip) ----
               static final double SHORT_KM = 6.0;              // trips this short or shorter get the stricter test
-              static final double SHORT_DECLINE_PROFIT = 12.0; // profit below this = DECLINE
-              static final double SHORT_ACCEPT_PROFIT = 20.0;  // profit needed for ACCEPT
-              static final double SHORT_ACCEPT_PERKM = 6.5;    // R per km needed for ACCEPT
+              static final double SHORT_DECLINE_PROFIT = 10.0; // profit below this = DECLINE
+              static final double SHORT_ACCEPT_PROFIT = 15.0;  // profit needed for ACCEPT
+              static final double SHORT_ACCEPT_PERKM = 5.5;    // R per km needed for ACCEPT
 
               // ---- RIDER CHECK: riders with fewer ratings than this are flagged as new/unproven ----
               // (Bolt shows the number of ratings in brackets, not the exact number of rides)
