@@ -301,7 +301,7 @@ jobs:
                   if (e.getPackageName() == null) return;
                   if (e.getPackageName().toString().contains("ubercab")) {
                       long un0 = System.currentTimeMillis();
-                      if (un0 - lastRun < 300) return;
+                      if (un0 - lastRun < 500) return;
                       lastRun = un0;
                       List<String[]> un = new ArrayList<>();
                       List<AccessibilityWindowInfo> uws = getWindows();
@@ -309,7 +309,17 @@ jobs:
                           for (AccessibilityWindowInfo w : uws) {
                               AccessibilityNodeInfo wr = w.getRoot();
                               if (wr != null && String.valueOf(wr.getPackageName()).contains("ubercab")) {
-                                  collect(wr, un, 0);
+                                  List<String[]> wl = new ArrayList<>();
+                                  collect(wr, wl, 0);
+                                  int lc = 0;
+                                  for (String[] x : wl) {
+                                      if (x[0].replace((char) 160, ' ').trim().matches("\\d+\\s*mins?\\s*\\([0-9.,]+\\s*km\\)")) lc++;
+                                  }
+                                  if (lc >= 2) {
+                                      un = wl; // offer window found, stop reading other windows
+                                      break;
+                                  }
+                                  un.addAll(wl);
                               }
                           }
                       }
@@ -345,7 +355,7 @@ jobs:
                       StringBuilder ud = new StringBuilder();
                       for (String[] n : un) ud.append(n[0]).append(" | ").append(n[1]).append("\n");
                       String us = ud.toString();
-                      if (us.contains("km") && !us.equals(lastUnparsed)) {
+                      if (us.contains("km") && us.contains("Confirm") && !us.equals(lastUnparsed)) {
                           lastUnparsed = us;
                           save("UBER SCREEN", us);
                       }
